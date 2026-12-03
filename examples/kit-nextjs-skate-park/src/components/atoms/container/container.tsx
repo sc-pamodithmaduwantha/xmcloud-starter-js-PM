@@ -71,7 +71,8 @@ const buildColumnRules = (
       columnGap && columnCount > 1 && width.endsWith("%")
         ? `calc(${width} - ${columnCount - 1} * ${columnGap} / ${columnCount})`
         : width;
-    return `.${scopeClass} > *:nth-child(${index + 1} of :not(code.scpm)) { ${flexItemDeclarations(basis)} }`;
+    // An+B repeats the same width on every wrapped row (1st, 1st+n, 1st+2n, ...).
+    return `.${scopeClass} > *:nth-child(${columnCount}n+${index + 1} of :not(code.scpm)) { ${flexItemDeclarations(basis)} }`;
   });
 };
 

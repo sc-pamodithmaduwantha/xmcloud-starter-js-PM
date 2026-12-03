@@ -70,7 +70,7 @@ export const containerBreakpointSchema = z.object({
       z.array(z.string()).min(1).max(12),
     ])
     .describe(
-      'Number of items per row, each getting an equal share, OR an array of explicit widths (e.g. ["25%", "40%", "35%"]) for differently-sized columns. Only applies when direction is "row" (the default); ignored when direction is "column".',
+      'Number of items per row, each getting an equal share, OR an array of explicit widths (e.g. ["25%", "40%", "35%"]) for differently-sized columns. Explicit widths repeat on every wrapped row. Only applies when direction is "row" (the default); ignored when direction is "column".',
     )
     .optional(),
   direction: z
